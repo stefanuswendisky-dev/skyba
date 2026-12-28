@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#0F172A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>SkyBA — Berita Acara & Tracking Aset IT</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Navigasi Utama">
+    <div class="brand-block">
+      <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></div>
+      <div><div class="brand-name">SkyBA</div><div class="brand-sub">by skyyproject.my.id</div></div>
+    </div>
+    <button class="btn btn-scan side-scan-btn" onclick="QRHub.openScan(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4zM14 20h3"/></svg><span>Scan Live QR / Aset</span></button>
+    <nav class="side-nav">
+      <button class="nav-item active" data-view="dashboard" onclick="Router.go('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span></button>
+      <button class="nav-item" data-view="kerusakan" onclick="Router.go('kerusakan')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>BA Kerusakan</span></button>
+      <button class="nav-item" data-view="penerimaan" onclick="Router.go('penerimaan')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg><span>BA Penerimaan</span></button>
+      <button class="nav-item" data-view="tracking" onclick="Router.go('tracking')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><polyline points="11 8 11 11 13 13"/></svg><span>Tracking Aset</span></button>
+      <button class="nav-item" data-view="settings" onclick="Router.go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Konfigurasi</span></button>
+    </nav>
+    <div class="sidebar-footer">
+      <button type="button" class="btn btn-primary btn-sm pwa-install-btn hidden" onclick="PWA.install()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Install Aplikasi</span></button>
+      <div class="db-pill" id="sidebar-db-status"><span class="dot"></span><span class="db-pill-text">Memeriksa DB...</span></div>
+      <a href="https://skyyproject.my.id" target="_blank" class="credit-link">skyyproject.my.id · @stfnwdsky</a>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="mobile-header">
+      <div class="mobile-brand">
+        <div class="brand-mark sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <div><div class="brand-name">SkyBA</div><div class="brand-sub">IT Asset & Berita Acara</div></div>
+      </div>
+      <div class="mobile-head-actions">
+        <button type="button" class="icon-btn pwa-install-btn hidden" onclick="PWA.install()" title="Install PWA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+        <button class="btn btn-scan btn-sm" onclick="QRHub.openScan(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4z"/></svg><span>Scan Live</span></button>
+        <button class="icon-btn" onclick="App.loadData(true)" title="Sinkronkan Data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>
+      </div>
+    </header>
+    <main class="main-content">
+      <div id="setup-banner" class="alert-banner hidden">
+        <div class="alert-body"><strong>Database Spreadsheet belum terhubung.</strong><span>Tempelkan link Google Spreadsheet di menu Konfigurasi agar data tersimpan otomatis.</span></div>
+        <button class="btn btn-primary btn-sm" onclick="Router.go('settings')">Atur Sekarang</button>
+      </div>
+      <section id="view-dashboard" class="view active">
+        <div class="page-head">
+          <div><h1>Dashboard Operasional IT</h1><p class="subtitle">Ringkasan berita acara kerusakan, penerimaan barang, dan histori servis.</p></div>
+          <div class="head-actions">
+            <button class="btn btn-scan" onclick="QRHub.openScan(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4z"/></svg><span>Scan Live QR</span></button>
+            <button class="btn btn-secondary" onclick="App.loadData(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span>Refresh</span></button>
+            <button class="btn btn-primary" onclick="Router.go('kerusakan')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Buat BA Baru</span></button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">Sedang Diservis</span><span class="kpi-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span></div><div class="kpi-val" id="kpi-proses">0</div><div class="kpi-meta">Menunggu serah terima</div></div>
+          <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">Selesai & Normal</span><span class="kpi-icon emerald"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span></div><div class="kpi-val" id="kpi-selesai">0</div><div class="kpi-meta">Perbaikan tuntas</div></div>
+          <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">BA Penerimaan</span><span class="kpi-icon cobalt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span></div><div class="kpi-val" id="kpi-terima">0</div><div class="kpi-meta">Perangkat baru tercatat</div></div>
+          <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">Akumulasi Biaya</span><span class="kpi-icon slate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span></div><div class="kpi-val" id="kpi-biaya">Rp0</div><div class="kpi-meta">Total biaya BA kerusakan</div></div>
+        </div>
+        <div class="card">
+          <div class="card-toolbar">
+            <div class="filter-tabs" id="dash-filter-tabs">
+              <button class="chip-tab active" data-filter="all" onclick="Dashboard.setFilter('all')">Semua</button>
+              <button class="chip-tab" data-filter="proses" onclick="Dashboard.setFilter('proses')">Dalam Perbaikan</button>
+              <button class="chip-tab" data-filter="selesai" onclick="Dashboard.setFilter('selesai')">Selesai</button>
+              <button class="chip-tab" data-filter="penerimaan" onclick="Dashboard.setFilter('penerimaan')">Penerimaan</button>
+            </div>
+            <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="dash-search" placeholder="Cari No BA, S/N, Barang, User, Dept..." oninput="Dashboard.render()"></div>
+          </div>
+          <div class="table-wrap desktop-only"><table class="data-table"><thead><tr><th>No. BA & Tanggal</th><th>Status</th><th>Perangkat & No. Seri</th><th>User & Lokasi</th><th>Keterangan / Biaya</th><th class="text-right">Aksi</th></tr></thead><tbody id="dash-table-body"></tbody></table></div>
+          <div class="mobile-card-list mobile-only" id="dash-mobile-list"></div>
+        </div>
+      </section>
+      <section id="view-kerusakan" class="view">
+        <div class="page-head"><div><h1>Input Berita Acara Kerusakan</h1><p class="subtitle">Scan live barcode/QR atau foto OCR Nomor Seri untuk mendeteksi riwayat servis otomatis.</p></div></div>
+        <form id="form-kerusakan" class="form-stack" onsubmit="Forms.submitKerusakan(event)">
+          <div class="card highlight-card">
+            <div class="card-head-sm"><span class="step-badge">1</span><div><h2>Identifikasi Nomor Seri (Wajib)</h2><p>Gunakan Kamera Live untuk barcode/QR, atau Foto OCR jika stiker hanya teks.</p></div></div>
+            <div class="serial-input-row">
+              <div class="field grow"><label for="krs-sn">Nomor Seri Perangkat *</label><input type="text" id="krs-sn" name="No_Seri" class="mono-input" placeholder="Contoh: KMBT51279" required autocomplete="off" oninput="Forms.checkSerialLive(this.value,'krs')"></div>
+              <div class="scan-btn-group">
+                <button type="button" class="btn btn-scan" onclick="LiveCam.openFor('krs-sn','krs')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4z"/></svg><span>Scan Live</span></button>
+                <label class="btn btn-secondary" for="krs-scan-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Foto OCR</span></label>
+                <input type="file" id="krs-scan-file" accept="image/*" capture="environment" class="sr-only" onchange="Scanner.handleFile(this,'krs-sn','krs-scan-panel','krs')">
+              </div>
+            </div>
+            <div id="krs-scan-panel" class="scan-panel hidden"></div>
+            <div id="krs-sn-history" class="sn-history-box hidden"></div>
+          </div>
+          <div class="card">
+            <div class="card-head-sm"><span class="step-badge">2</span><div><h2>Detail Perangkat & Pengguna</h2><p>Informasi aset dan lokasi departemen saat kerusakan terjadi.</p></div></div>
+            <div class="form-grid">
+              <div class="field"><label for="krs-tgl">Tanggal Kerusakan *</label><input type="date" id="krs-tgl" name="Tanggal_Rusak" required></div>
+              <div class="field"><label for="krs-barang">Nama Barang *</label><input type="text" id="krs-barang" name="Nama_Barang" placeholder="Printer / Laptop / PC" required></div>
+              <div class="field"><label for="krs-merk">Merk *</label><input type="text" id="krs-merk" name="Merk" placeholder="Canon / Epson / Lenovo" required></div>
+              <div class="field"><label for="krs-type">Type / Model *</label><input type="text" id="krs-type" name="Type" placeholder="G2010 / L3210" required></div>
+              <div class="field"><label for="krs-qty">Qty</label><input type="number" id="krs-qty" name="Qty" value="1" min="1" required></div>
+              <div class="field"><label for="krs-lokasi">Departemen / Lokasi *</label><input type="text" id="krs-lokasi" name="Lokasi" list="dept-datalist" placeholder="Packing 1A" required></div>
+              <div class="field"><label for="krs-user">Nama User *</label><input type="text" id="krs-user" name="User" placeholder="Yulli" required></div>
+              <div class="field"><label for="krs-status">Status Awal *</label><select id="krs-status" name="Status" onchange="Forms.toggleKrsSelesaiFields()"><option value="Dalam Perbaikan">Dalam Perbaikan (Update saat normal)</option><option value="Selesai & Diserahkan">Langsung Selesai & Diserahkan</option></select></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head-sm"><span class="step-badge">3</span><div><h2>Rincian Kerusakan & Penanganan</h2><p>Vendor, tindakan, dan biaya bisa dilengkapi saat update penyelesaian.</p></div></div>
+            <div class="form-grid">
+              <div class="field full"><label for="krs-deskripsi">Deskripsi Kerusakan *</label><textarea id="krs-deskripsi" name="Deskripsi_Kerusakan" rows="3" placeholder="Contoh: Kerusakan pada bagian motor mekanik yang menyebabkan printer mati total." required></textarea></div>
+              <div class="field"><label for="krs-vendor">Vendor / Tempat Servis</label><input type="text" id="krs-vendor" name="Vendor_Servis" placeholder="VisioDua / Internal IT"></div>
+              <div class="field"><label for="krs-biaya">Biaya Perbaikan (Rp)</label><input type="number" id="krs-biaya" name="Biaya" placeholder="0" min="0"></div>
+              <div class="field full"><label for="krs-tindakan">Tindakan / Penggantian Sparepart</label><input type="text" id="krs-tindakan" name="Tindakan_Perbaikan" placeholder="Penggantian sparepart motor mekanik"></div>
+              <div class="field hidden" id="krs-tgl-selesai-wrap"><label for="krs-tgl-selesai">Tanggal Selesai & Pasang Kembali</label><input type="date" id="krs-tgl-selesai" name="Tanggal_Selesai"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head-sm"><span class="step-badge">4</span><div><h2>Pembuat & Penanda Tangan BA</h2><p>Terisi otomatis dari Konfigurasi, bisa diubah per dokumen.</p></div></div>
+            <div class="form-grid">
+              <div class="field"><label>Nama Pembuat</label><input type="text" id="krs-pembuat-nama" name="Pembuat_Nama" required></div>
+              <div class="field"><label>No. ID</label><input type="text" id="krs-pembuat-id" name="Pembuat_ID" required></div>
+              <div class="field"><label>Bagian</label><input type="text" id="krs-pembuat-bagian" name="Pembuat_Bagian" required></div>
+              <div class="field"><label>Kota Dokumen</label><input type="text" id="krs-kota" name="Kota" required></div>
+              <div class="field"><label>TTD 1 (Dibuat)</label><input type="text" id="krs-ttd-1" name="TTD_1_Nama"></div>
+              <div class="field"><label>TTD 2 (Mengetahui)</label><input type="text" id="krs-ttd-2" name="TTD_2_Nama"></div>
+              <div class="field"><label>TTD 3 (Mengetahui)</label><input type="text" id="krs-ttd-3" name="TTD_3_Nama"></div>
+              <div class="field"><label>TTD 4 (Mengetahui)</label><input type="text" id="krs-ttd-4" name="TTD_4_Nama"></div>
+            </div>
+            <div class="form-actions"><button type="reset" class="btn btn-secondary" onclick="Forms.resetKerusakan()">Reset</button><button type="submit" class="btn btn-primary" id="btn-submit-krs">Simpan BA Kerusakan</button></div>
+          </div>
+        </form>
+      </section>
+      <section id="view-penerimaan" class="view">
+        <div class="page-head"><div><h1>Input Berita Acara Penerimaan Barang</h1><p class="subtitle">Catat perangkat baru lengkap dengan spesifikasi, supplier, dan user penerima.</p></div></div>
+        <form id="form-penerimaan" class="form-stack" onsubmit="Forms.submitPenerimaan(event)">
+          <div class="card highlight-card">
+            <div class="card-head-sm"><span class="step-badge">1</span><div><h2>Identifikasi Nomor Seri (Wajib)</h2><p>Scan live barcode dus/unit, Foto OCR, atau ketik manual.</p></div></div>
+            <div class="serial-input-row">
+              <div class="field grow"><label for="trm-sn">Nomor Seri Perangkat *</label><input type="text" id="trm-sn" name="No_Seri" class="mono-input" placeholder="Contoh: PF5YRZEZ" required autocomplete="off" oninput="Forms.checkSerialLive(this.value,'trm')"></div>
+              <div class="scan-btn-group">
+                <button type="button" class="btn btn-scan" onclick="LiveCam.openFor('trm-sn','trm')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4z"/></svg><span>Scan Live</span></button>
+                <label class="btn btn-secondary" for="trm-scan-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Foto OCR</span></label>
+                <input type="file" id="trm-scan-file" accept="image/*" capture="environment" class="sr-only" onchange="Scanner.handleFile(this,'trm-sn','trm-scan-panel','trm')">
+              </div>
+            </div>
+            <div id="trm-scan-panel" class="scan-panel hidden"></div>
+            <div id="trm-sn-history" class="sn-history-box hidden"></div>
+          </div>
+          <div class="card">
+            <div class="card-head-sm"><span class="step-badge">2</span><div><h2>Detail Barang Diterima</h2><p>Pisahkan spesifikasi tiap baris menggunakan Enter agar tampil rapi saat cetak.</p></div></div>
+            <div class="form-grid">
+              <div class="field"><label for="trm-tgl">Tanggal Penerimaan *</label><input type="date" id="trm-tgl" name="Tanggal_Terima" required></div>
+              <div class="field"><label for="trm-barang">Nama Barang *</label><input type="text" id="trm-barang" name="Nama_Barang" placeholder="LAPTOP / PC / PRINTER" required></div>
+              <div class="field"><label for="trm-merk">Merk *</label><input type="text" id="trm-merk" name="Merk" placeholder="LENOVO / ASUS / CANON" required></div>
+              <div class="field"><label for="trm-type">Type / Model *</label><input type="text" id="trm-type" name="Type" placeholder="IdeaPad Slim 3 14IRH10" required></div>
+              <div class="field"><label for="trm-qty">Qty</label><input type="number" id="trm-qty" name="Qty" value="1" min="1" required></div>
+              <div class="field"><label for="trm-user">User Penerima *</label><input type="text" id="trm-user" name="User" placeholder="Mr. Nishantha" required></div>
+              <div class="field"><label for="trm-lokasi">Lokasi / Departemen *</label><input type="text" id="trm-lokasi" name="Lokasi" list="dept-datalist" placeholder="U1" required></div>
+              <div class="field"><label for="trm-suplier">Suplier / Vendor</label><input type="text" id="trm-suplier" name="Suplier" placeholder="Opsional"></div>
+              <div class="field full"><label for="trm-spek">Spesifikasi Barang</label><textarea id="trm-spek" name="Spesifikasi" rows="4" placeholder="Windows 11 Home
+Intel i5-13420H
+RAM 16GB
+512GB SSD"></textarea></div>
+              <div class="field full"><label for="trm-kondisi">Kondisi Penerimaan</label><input type="text" id="trm-kondisi" name="Kondisi" value="baik, lengkap, dan berfungsi normal"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head-sm"><span class="step-badge">3</span><div><h2>Pembuat & Penanda Tangan</h2><p>Format 4 kolom tanda tangan BA Penerimaan.</p></div></div>
+            <div class="form-grid">
+              <div class="field"><label>Nama Pembuat</label><input type="text" id="trm-pembuat-nama" name="Pembuat_Nama" required></div>
+              <div class="field"><label>No. ID</label><input type="text" id="trm-pembuat-id" name="Pembuat_ID" required></div>
+              <div class="field"><label>Bagian</label><input type="text" id="trm-pembuat-bagian" name="Pembuat_Bagian" required></div>
+              <div class="field"><label>Kota Dokumen</label><input type="text" id="trm-kota" name="Kota" required></div>
+              <div class="field"><label>TTD 1 (Dibuat)</label><input type="text" id="trm-ttd-1" name="TTD_1_Nama"></div>
+              <div class="field"><label>TTD 2 (Diperiksa)</label><input type="text" id="trm-ttd-2" name="TTD_2_Nama"></div>
+              <div class="field"><label>TTD 3 (Mengetahui)</label><input type="text" id="trm-ttd-3" name="TTD_3_Nama"></div>
+              <div class="field"><label>TTD 4 (Mengetahui)</label><input type="text" id="trm-ttd-4" name="TTD_4_Nama"></div>
+            </div>
+            <div class="form-actions"><button type="reset" class="btn btn-secondary" onclick="Forms.resetPenerimaan()">Reset</button><button type="submit" class="btn btn-primary" id="btn-submit-trm">Simpan BA Penerimaan</button></div>
+          </div>
+        </form>
+      </section>
+      <section id="view-tracking" class="view">
+        <div class="page-head">
+          <div><h1>Tracking Riwayat Aset & Servis</h1><p class="subtitle">Cek frekuensi servis, cetak stiker QR aset, dan timeline lengkap per Nomor Seri.</p></div>
+          <div class="head-actions"><button class="btn btn-scan" onclick="QRHub.openScan(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4z"/></svg><span>Scan Live QR</span></button></div>
+        </div>
+        <div class="card">
+          <div class="serial-input-row">
+            <div class="field grow"><label for="track-search">Cari atau Scan Nomor Seri</label><input type="text" id="track-search" class="mono-input" placeholder="Ketik S/N, Merk, Tipe, User, atau Lokasi..." oninput="Tracking.render()"></div>
+            <div class="scan-btn-group">
+              <button type="button" class="btn btn-scan" onclick="LiveCam.openFor('track-search','track')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4z"/></svg><span>Scan Live</span></button>
+              <label class="btn btn-secondary" for="track-scan-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Foto OCR</span></label>
+              <input type="file" id="track-scan-file" accept="image/*" capture="environment" class="sr-only" onchange="Scanner.handleFile(this,'track-search','track-scan-panel','track')">
+            </div>
+          </div>
+          <div id="track-scan-panel" class="scan-panel hidden"></div>
+        </div>
+        <div class="tracking-grid" id="tracking-list"></div>
+      </section>
+      <section id="view-settings" class="view">
+        <div class="page-head"><div><h1>Konfigurasi Database & Template</h1><p class="subtitle">Atur link Google Spreadsheet dan default penanda tangan berita acara.</p></div></div>
+        <div class="form-stack">
+          <div class="card">
+            <div class="card-head-sm"><span class="step-badge">DB</span><div><h2>Koneksi Google Spreadsheet</h2><p>Tempelkan link Google Spreadsheet. Sheet BA_Kerusakan & BA_Penerimaan akan dibuat otomatis.</p></div></div>
+            <div class="form-grid"><div class="field full"><label for="cfg-sheet-url">Link atau ID Google Spreadsheet</label><input type="text" id="cfg-sheet-url" placeholder="https://docs.google.com/spreadsheets/d/..."></div></div>
+            <div class="form-actions between">
+              <a id="cfg-open-sheet" href="#" target="_blank" class="btn btn-ghost hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Buka Spreadsheet</span></a>
+              <button type="button" class="btn btn-primary" id="btn-save-db" onclick="Settings.saveSpreadsheet()">Hubungkan & Inisialisasi Sheet</button>
+            </div>
+          </div>
+          <form id="form-config" class="card" onsubmit="Settings.saveConfig(event)">
+            <div class="card-head-sm"><span class="step-badge">BA</span><div><h2>Default Pembuat, Departemen & Penanda Tangan</h2><p>Mempercepat input form setiap kali membuat berita acara.</p></div></div>
+            <div class="form-grid">
+              <div class="field"><label>Default Nama Pembuat</label><input type="text" id="cfg-pembuat-nama"></div>
+              <div class="field"><label>Default No. ID</label><input type="text" id="cfg-pembuat-id"></div>
+              <div class="field"><label>Default Bagian</label><input type="text" id="cfg-pembuat-bagian"></div>
+              <div class="field"><label>Kota Default (Kerusakan)</label><input type="text" id="cfg-kota"></div>
+              <div class="field"><label>Kota Default (Penerimaan)</label><input type="text" id="cfg-kota-trm"></div>
+              <div class="field full"><label>Daftar Departemen / Lokasi (pisahkan koma)</label><input type="text" id="cfg-dept"></div>
+            </div>
+            <div class="divider"></div><h3 class="sub-section-title">Default Tanda Tangan — BA Kerusakan</h3>
+            <div class="form-grid">
+              <div class="field"><label>TTD 1 (Dibuat)</label><input type="text" id="cfg-krs-t1"></div>
+              <div class="field"><label>TTD 2 (Mengetahui)</label><input type="text" id="cfg-krs-t2"></div>
+              <div class="field"><label>TTD 3 (Mengetahui)</label><input type="text" id="cfg-krs-t3"></div>
+              <div class="field"><label>TTD 4 (Mengetahui)</label><input type="text" id="cfg-krs-t4"></div>
+            </div>
+            <div class="divider"></div><h3 class="sub-section-title">Default Tanda Tangan — BA Penerimaan</h3>
+            <div class="form-grid">
+              <div class="field"><label>TTD 1 (Dibuat)</label><input type="text" id="cfg-trm-t1"></div>
+              <div class="field"><label>TTD 2 (Diperiksa)</label><input type="text" id="cfg-trm-t2"></div>
+              <div class="field"><label>TTD 3 (Mengetahui)</label><input type="text" id="cfg-trm-t3"></div>
+              <div class="field"><label>TTD 4 (Mengetahui)</label><input type="text" id="cfg-trm-t4"></div>
+            </div>
+            <div class="form-actions"><button type="submit" class="btn btn-primary" id="btn-save-cfg">Simpan Konfigurasi</button></div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <nav class="bottom-nav" aria-label="Navigasi Mobile">
+      <button class="bnav-item active" data-view="dashboard" onclick="Router.go('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Beranda</span></button>
+      <button class="bnav-item" data-view="kerusakan" onclick="Router.go('kerusakan')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Rusak</span></button>
+      <button class="bnav-item" data-view="penerimaan" onclick="Router.go('penerimaan')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><span>Terima</span></button>
+      <button class="bnav-item" data-view="tracking" onclick="Router.go('tracking')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Track</span></button>
+      <button class="bnav-item" data-view="settings" onclick="Router.go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Atur</span></button>
+    </nav>
+  </div>
+</div>
+<datalist id="dept-datalist"></datalist>
+<div id="modal-scan-hub" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div><h3>Scan Live QR & Cek Aset</h3><p class="subtitle">Arahkan kamera ke QR/Barcode aset untuk cek & aksi instan.</p></div>
+      <div class="print-controls">
+        <button type="button" class="icon-btn" id="btn-mute-sound" onclick="Sound.toggleMute()" title="Aktifkan / Matikan Suara Beep"></button>
+        <button type="button" class="icon-btn" onclick="QRHub.closeScan()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div id="live-cam-wrap" class="live-cam-wrap hidden">
+        <video id="live-cam-video" playsinline muted autoplay></video>
+        <div class="cam-overlay"><div class="cam-frame"><div class="cam-laser"></div></div><div class="cam-hint" id="live-cam-status">Menyalakan kamera...</div></div>
+        <div class="cam-controls">
+          <button type="button" class="btn btn-sm cam-btn hidden" id="btn-cam-torch" onclick="LiveCam.toggleTorch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Flash</span></button>
+          <button type="button" class="btn btn-sm cam-btn" onclick="LiveCam.stop()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>Tutup Kamera</span></button>
+        </div>
+      </div>
+      <div class="hub-trigger-row">
+        <button type="button" class="btn btn-scan grow" onclick="LiveCam.start('hub-sn-input','hub')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4z"/></svg><span>Kamera Live</span></button>
+        <label class="btn btn-secondary" for="hub-scan-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Foto OCR</span></label>
+        <input type="file" id="hub-scan-file" accept="image/*" capture="environment" class="sr-only" onchange="Scanner.handleFile(this,'hub-sn-input','hub-scan-panel','hub')">
+      </div>
+      <div class="hub-manual-row"><input type="text" id="hub-sn-input" class="mono-input" placeholder="Atau ketik Nomor Seri lalu tekan Cek..." onkeydown="if(event.key==='Enter'){event.preventDefault();QRHub.inspect(this.value);}"><button type="button" class="btn btn-primary" onclick="QRHub.inspect(document.getElementById('hub-sn-input').value)">Cek</button></div>
+      <div id="hub-scan-panel" class="scan-panel hidden"></div>
+      <div id="hub-result" style="margin-top:14px"></div>
+    </div>
+  </div>
+</div>
+<div id="modal-qr" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-head"><div><h3>Cetak Stiker QR Label Aset</h3><p class="subtitle">Tempel di badan printer/laptop agar scan live instan.</p></div><button class="icon-btn" onclick="Modals.close('modal-qr')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-body">
+      <div class="form-grid" style="margin-bottom:14px">
+        <div class="field"><label>Ukuran Stiker</label><select id="qr-size-select" onchange="QRHub.renderLabel()"><option value="50x30">Standar 50 × 30 mm (Printer / PC)</option><option value="40x25">Mini 40 × 25 mm (Laptop / Aksesoris)</option></select></div>
+        <div class="field"><label>Jumlah Cetak (1–12)</label><input type="number" id="qr-copies-input" value="1" min="1" max="12" oninput="QRHub.renderLabel()"></div>
+      </div>
+      <div class="qr-stage"><div id="qr-preview-container"></div></div>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn btn-secondary" onclick="Modals.close('modal-qr')">Tutup</button><button type="button" class="btn btn-primary" onclick="QRHub.printLabel()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Cetak Stiker QR</span></button></div>
+  </div>
+</div>
+<div id="modal-update" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-head"><div><h3>Update Status & Serah Terima</h3><p class="mono-text" id="upd-noba-label"></p></div><button class="icon-btn" onclick="Modals.close('modal-update')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <form id="form-update-krs" onsubmit="Forms.submitUpdateKerusakan(event)">
+      <input type="hidden" id="upd-noba" name="No_BA">
+      <div class="modal-body form-grid">
+        <div class="field"><label>Status Perbaikan</label><select id="upd-status" name="Status"><option value="Selesai & Diserahkan">Selesai & Diserahkan ke User</option><option value="Dalam Perbaikan">Masih Dalam Perbaikan</option></select></div>
+        <div class="field"><label>Tanggal Selesai / Pasang Kembali</label><input type="date" id="upd-tgl-selesai" name="Tanggal_Selesai" required></div>
+        <div class="field"><label>Vendor / Teknisi</label><input type="text" id="upd-vendor" name="Vendor_Servis" placeholder="VisioDua"></div>
+        <div class="field"><label>Biaya Final (Rp)</label><input type="number" id="upd-biaya" name="Biaya" min="0"></div>
+        <div class="field full"><label>Tindakan Perbaikan / Sparepart</label><input type="text" id="upd-tindakan" name="Tindakan_Perbaikan" placeholder="Penggantian sparepart mekanik"></div>
+        <div class="field full"><label>Deskripsi Kerusakan</label><textarea id="upd-deskripsi" name="Deskripsi_Kerusakan" rows="2"></textarea></div>
+      </div>
+      <div class="modal-foot"><button type="button" class="btn btn-secondary" onclick="Modals.close('modal-update')">Batal</button><button type="submit" class="btn btn-primary" id="btn-submit-upd">Simpan & Update</button></div>
+    </form>
+  </div>
+</div>
+<div id="modal-print" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-card modal-xl">
+    <div class="modal-head">
+      <div><h3>Pratinjau Dokumen Berita Acara</h3><p class="subtitle">Format siap cetak ukuran kertas A4.</p></div>
+      <div class="print-controls">
+        <select id="print-mode-select" class="select-sm hidden" onchange="Printer.refreshMode()"><option value="gabungan">BA Kerusakan & Pengembalian</option><option value="awal">BA Laporan Kerusakan Awal</option></select>
+        <button class="btn btn-primary btn-sm" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Cetak / PDF</span></button>
+        <button class="icon-btn" onclick="Modals.close('modal-print')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+    </div>
+    <div class="modal-body print-preview-stage"><div id="print-preview-container" class="a4-paper"></div></div>
+  </div>
+</div>
+<div id="print-sheet-root"></div>
+<div id="toast-container" class="toast-container"></div>
+<div id="global-loader" class="loader-overlay hidden"><div class="loader-box"><div class="spinner"></div><span id="loader-text">Memuat data...</span></div></div>
+<script src="./js/app.js" defer></script>
+</body>
+</html>
