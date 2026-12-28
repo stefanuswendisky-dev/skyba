@@ -1,4 +1,4 @@
-const GAS_API_URL='https://script.googleusercontent.com/macros/echo?user_content_key=AYwcFurPSmwGwjKtLe9HZ2XaPvcV13EfNbsoVSX2i7BEEywKEZxPbYg6OhPf6WRYzr9loi5zjs81K4hc-gkxhrdK1ucIDtB03uU0Xth-5LGPUegHJubjnHaLnyitjchYZwJdHojIcX18JlSfF5etlGEay2h2B6iPmSd-BGTeJkcZkGzpyc1NGAU1kDWXUIgJCFk79rY2zXUhtNvM2IDQutjSkxi_DanMHQs22v3gOBsPQCF26zm-wv2k19OFuTM7LVVwpRQBoAsDZDixY4elGff1HAnn7FujFg&lib=M_Nga8r2uo6dtpi1pfR_tPOXi5dybRMVt';
+const GAS_API_URL='/api/gas';
 const State={configured:false,spreadsheetUrl:'',spreadsheetName:'',config:{},kerusakan:[],penerimaan:[],filter:'all',activePrint:null,activeQR:null};
 const Utils={
   esc:s=>{const a=String.fromCharCode(38),m={'\x26':a+'amp;','\x3c':a+'lt;','\x3e':a+'gt;','\x22':a+'quot;','\x27':a+'#39;'};return String(s==null?'':s).replace(/[\x26\x3c\x3e\x22\x27]/g,c=>m[c]);},
@@ -35,15 +35,16 @@ const Sound={
 };
 const Api={
   async run(fn,...args){
-    if(!GAS_API_URL||GAS_API_URL.includes('GANTI_ID_DEPLOY_KAMU'))throw new Error('Isi GAS_API_URL di baris 1 file js/app.js terlebih dahulu.');
-    const ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),20000);
+    const ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),25000);
     try{
-      const res=await fetch(GAS_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:fn,args}),redirect:'follow',signal:ctrl.signal});
-      const j=await res.json();
-      if(!j.ok)throw new Error(j.error||'Gagal memproses di server GAS.');
+      const res=await fetch(GAS_API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:fn,args}),signal:ctrl.signal});
+      const txt=await res.text();
+      let j;
+      try{j=JSON.parse(txt);}catch(_){throw new Error('Endpoint /api/gas belum aktif (HTTP '+res.status+'). Cek posisi folder api/gas.js.');}
+      if(!res.ok||!j.ok)throw new Error(j.error||'Gagal memproses di server (HTTP '+res.status+').');
       return j.data;
     }catch(e){
-      throw new Error(e.name==='AbortError'?'Koneksi ke server GAS timeout (20d).':(e.message||'Gagal terhubung ke GAS API.'));
+      throw new Error(e.name==='AbortError'?'Koneksi ke server timeout (25d).':(e.message||'Gagal terhubung ke proxy API.'));
     }finally{clearTimeout(t);}
   }
 };
