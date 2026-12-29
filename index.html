@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#0F172A">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>SkyBA — Berita Acara & Tracking Aset IT</title>
 <link rel="manifest" href="./manifest.json">
@@ -23,6 +24,7 @@
       <button class="nav-item active" data-view="dashboard" onclick="Router.go('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span></button>
       <button class="nav-item" data-view="kerusakan" onclick="Router.go('kerusakan')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>BA Kerusakan</span></button>
       <button class="nav-item" data-view="penerimaan" onclick="Router.go('penerimaan')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg><span>BA Penerimaan</span></button>
+      <button class="nav-item" data-view="permintaan" onclick="Router.go('permintaan')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Form Permintaan</span><span class="nav-pill hidden" id="nav-pr-badge">0</span></button>
       <button class="nav-item" data-view="tracking" onclick="Router.go('tracking')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><polyline points="11 8 11 11 13 13"/></svg><span>Tracking Aset</span></button>
       <button class="nav-item" data-view="settings" onclick="Router.go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Konfigurasi</span></button>
     </nav>
@@ -40,8 +42,9 @@
       </div>
       <div class="mobile-head-actions">
         <button type="button" class="icon-btn pwa-install-btn hidden" onclick="PWA.install()" title="Install PWA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
-        <button class="btn btn-scan btn-sm" onclick="QRHub.openScan(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4z"/></svg><span>Scan Live</span></button>
+        <button class="btn btn-scan btn-sm" onclick="QRHub.openScan(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4z"/></svg><span>Scan</span></button>
         <button class="icon-btn" onclick="App.loadData(true)" title="Sinkronkan Data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>
+        <button class="icon-btn" onclick="Router.go('settings')" title="Konfigurasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       </div>
     </header>
     <main class="main-content">
@@ -51,7 +54,7 @@
       </div>
       <section id="view-dashboard" class="view active">
         <div class="page-head">
-          <div><h1>Dashboard Operasional IT</h1><p class="subtitle">Ringkasan berita acara kerusakan, penerimaan barang, dan histori servis.</p></div>
+          <div><h1>Dashboard Operasional IT</h1><p class="subtitle">Ringkasan berita acara kerusakan, penerimaan barang, dan arsip dokumen.</p></div>
           <div class="head-actions">
             <button class="btn btn-scan" onclick="QRHub.openScan(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4z"/></svg><span>Scan Live QR</span></button>
             <button class="btn btn-secondary" onclick="App.loadData(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span>Refresh</span></button>
@@ -62,7 +65,7 @@
           <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">Sedang Diservis</span><span class="kpi-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span></div><div class="kpi-val" id="kpi-proses">0</div><div class="kpi-meta">Menunggu serah terima</div></div>
           <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">Selesai & Normal</span><span class="kpi-icon emerald"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span></div><div class="kpi-val" id="kpi-selesai">0</div><div class="kpi-meta">Perbaikan tuntas</div></div>
           <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">BA Penerimaan</span><span class="kpi-icon cobalt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span></div><div class="kpi-val" id="kpi-terima">0</div><div class="kpi-meta">Perangkat baru tercatat</div></div>
-          <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">Akumulasi Biaya</span><span class="kpi-icon slate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span></div><div class="kpi-val" id="kpi-biaya">Rp0</div><div class="kpi-meta">Total biaya BA kerusakan</div></div>
+          <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">Akumulasi Biaya</span><span class="kpi-icon slate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span></div><div class="kpi-val" id="kpi-biaya">Rp0</div><div class="kpi-meta">Total biaya BA aktif</div></div>
         </div>
         <div class="card">
           <div class="card-toolbar">
@@ -71,6 +74,7 @@
               <button class="chip-tab" data-filter="proses" onclick="Dashboard.setFilter('proses')">Dalam Perbaikan</button>
               <button class="chip-tab" data-filter="selesai" onclick="Dashboard.setFilter('selesai')">Selesai</button>
               <button class="chip-tab" data-filter="penerimaan" onclick="Dashboard.setFilter('penerimaan')">Penerimaan</button>
+              <button class="chip-tab" data-filter="arsip" onclick="Dashboard.setFilter('arsip')">Arsip (<span id="kpi-arsip-cnt">0</span>)</button>
             </div>
             <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="dash-search" placeholder="Cari No BA, S/N, Barang, User, Dept..." oninput="Dashboard.render()"></div>
           </div>
@@ -183,6 +187,42 @@ RAM 16GB
           </div>
         </form>
       </section>
+      <section id="view-permintaan" class="view">
+        <div class="page-head">
+          <div><h1>Arsip Foto Form Permintaan (PR)</h1><p class="subtitle">Foto & crop form 20×11 cm, simpan ke Drive, cari cepat, download, atau langsung follow-up WA Purchasing.</p></div>
+        </div>
+        <form id="form-pr" class="card highlight-card" style="margin-bottom:16px" onsubmit="PR.submit(event)">
+          <div class="card-head-sm"><span class="step-badge">PR</span><div><h2>Simpan Foto Form Permintaan Baru</h2><p>Ambil foto form fisik, crop rapi (preset 20×11 cm / auto-crop / bebas), lalu beri nama.</p></div></div>
+          <div class="form-grid">
+            <div class="field"><label for="pr-nama">Nama Form / Barang *</label><input type="text" id="pr-nama" placeholder="Contoh: PR Tinta Canon GI-790 Packing 1A" required></div>
+            <div class="field"><label for="pr-tgl">Tanggal Form *</label><input type="date" id="pr-tgl" required></div>
+          </div>
+          <div class="pr-photo-bar">
+            <label class="btn btn-scan" for="pr-cam-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Foto Kamera</span></label>
+            <input type="file" id="pr-cam-file" accept="image/*" capture="environment" class="sr-only" onchange="PR.onPickFile(this)">
+            <label class="btn btn-secondary" for="pr-gal-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Pilih Galeri</span></label>
+            <input type="file" id="pr-gal-file" accept="image/*" class="sr-only" onchange="PR.onPickFile(this)">
+            <button type="button" class="btn btn-ghost hidden" id="btn-pr-recrop" onclick="PR.reopenCrop()">Crop Ulang</button>
+          </div>
+          <div id="pr-preview-box" class="pr-preview-box hidden">
+            <img id="pr-preview-img" alt="Preview Form PR">
+            <div class="pr-preview-meta"><span id="pr-preview-info">Siap diunggah</span><button type="button" class="btn btn-danger-ghost btn-sm" onclick="PR.clearPhoto()">Ganti Foto</button></div>
+          </div>
+          <div class="form-actions"><button type="button" class="btn btn-secondary" onclick="PR.resetForm()">Reset</button><button type="submit" class="btn btn-primary" id="btn-submit-pr">Simpan Foto Form</button></div>
+        </form>
+        <div class="card">
+          <div class="card-toolbar">
+            <div class="filter-tabs" id="pr-filter-tabs">
+              <button class="chip-tab active" data-prfilter="all" onclick="PR.setFilter('all')">Semua Aktif</button>
+              <button class="chip-tab" data-prfilter="Menunggu" onclick="PR.setFilter('Menunggu')">Menunggu</button>
+              <button class="chip-tab" data-prfilter="Selesai" onclick="PR.setFilter('Selesai')">Selesai</button>
+              <button class="chip-tab" data-prfilter="arsip" onclick="PR.setFilter('arsip')">Arsip (<span id="pr-arsip-cnt">0</span>)</button>
+            </div>
+            <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="pr-search" placeholder="Cari nama foto / ID PR / tanggal..." oninput="PR.render()"></div>
+          </div>
+          <div class="pr-grid" id="pr-list"></div>
+        </div>
+      </section>
       <section id="view-tracking" class="view">
         <div class="page-head">
           <div><h1>Tracking Riwayat Aset & Servis</h1><p class="subtitle">Cek frekuensi servis, cetak stiker QR aset, dan timeline lengkap per Nomor Seri.</p></div>
@@ -202,10 +242,10 @@ RAM 16GB
         <div class="tracking-grid" id="tracking-list"></div>
       </section>
       <section id="view-settings" class="view">
-        <div class="page-head"><div><h1>Konfigurasi Database & Template</h1><p class="subtitle">Atur link Google Spreadsheet dan default penanda tangan berita acara.</p></div></div>
+        <div class="page-head"><div><h1>Konfigurasi Database & Template</h1><p class="subtitle">Atur link Google Spreadsheet, folder Drive foto PR, nomor WA Purchasing, dan default BA.</p></div></div>
         <div class="form-stack">
           <div class="card">
-            <div class="card-head-sm"><span class="step-badge">DB</span><div><h2>Koneksi Google Spreadsheet</h2><p>Tempelkan link Google Spreadsheet. Sheet BA_Kerusakan & BA_Penerimaan akan dibuat otomatis.</p></div></div>
+            <div class="card-head-sm"><span class="step-badge">DB</span><div><h2>Koneksi Google Spreadsheet</h2><p>Tempelkan link Google Spreadsheet. Sheet BA_Kerusakan, BA_Penerimaan & Permintaan_Barang dibuat otomatis.</p></div></div>
             <div class="form-grid"><div class="field full"><label for="cfg-sheet-url">Link atau ID Google Spreadsheet</label><input type="text" id="cfg-sheet-url" placeholder="https://docs.google.com/spreadsheets/d/..."></div></div>
             <div class="form-actions between">
               <a id="cfg-open-sheet" href="#" target="_blank" class="btn btn-ghost hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Buka Spreadsheet</span></a>
@@ -213,8 +253,10 @@ RAM 16GB
             </div>
           </div>
           <form id="form-config" class="card" onsubmit="Settings.saveConfig(event)">
-            <div class="card-head-sm"><span class="step-badge">BA</span><div><h2>Default Pembuat, Departemen & Penanda Tangan</h2><p>Mempercepat input form setiap kali membuat berita acara.</p></div></div>
+            <div class="card-head-sm"><span class="step-badge">BA</span><div><h2>Default Pembuat, Purchasing & Penanda Tangan</h2><p>Mempercepat input form BA dan follow-up WA ke Purchasing.</p></div></div>
             <div class="form-grid">
+              <div class="field"><label>Nomor WhatsApp Purchasing</label><input type="tel" id="cfg-wa-purch" placeholder="Contoh: 6281234567890"></div>
+              <div class="field"><label>Link Folder Drive Foto PR (Opsional)</label><input type="text" id="cfg-drive-folder" placeholder="Kosongkan untuk auto folder SkyBA_Form_PR"></div>
               <div class="field"><label>Default Nama Pembuat</label><input type="text" id="cfg-pembuat-nama"></div>
               <div class="field"><label>Default No. ID</label><input type="text" id="cfg-pembuat-id"></div>
               <div class="field"><label>Default Bagian</label><input type="text" id="cfg-pembuat-bagian"></div>
@@ -245,12 +287,47 @@ RAM 16GB
       <button class="bnav-item active" data-view="dashboard" onclick="Router.go('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Beranda</span></button>
       <button class="bnav-item" data-view="kerusakan" onclick="Router.go('kerusakan')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Rusak</span></button>
       <button class="bnav-item" data-view="penerimaan" onclick="Router.go('penerimaan')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><span>Terima</span></button>
+      <button class="bnav-item" data-view="permintaan" onclick="Router.go('permintaan')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Form PR</span></button>
       <button class="bnav-item" data-view="tracking" onclick="Router.go('tracking')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Track</span></button>
-      <button class="bnav-item" data-view="settings" onclick="Router.go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Atur</span></button>
     </nav>
   </div>
 </div>
 <datalist id="dept-datalist"></datalist>
+<div id="modal-crop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-card modal-xl">
+    <div class="modal-head">
+      <div><h3>Crop Foto Form Permintaan</h3><p class="subtitle">Pilih preset rasio 20×11 cm, Auto-Crop kertas, atau Bebas.</p></div>
+      <button type="button" class="icon-btn" onclick="PR.closeCrop()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="crop-toolbar">
+        <button type="button" class="chip-tab active" data-ratio="20x11" onclick="PR.setCropRatio('20x11')">20×11 cm</button>
+        <button type="button" class="chip-tab" data-ratio="11x20" onclick="PR.setCropRatio('11x20')">11×20 cm</button>
+        <button type="button" class="chip-tab" data-ratio="free" onclick="PR.setCropRatio('free')">Bebas</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="PR.autoCropPaper()">Auto-Crop Kertas</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="PR.rotateCrop(90)">Putar 90°</button>
+      </div>
+      <div class="crop-stage"><img id="crop-target-img" alt="Area Crop"></div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" onclick="PR.closeCrop()">Batal</button>
+      <button type="button" class="btn btn-primary" onclick="PR.applyCrop()">Gunakan Hasil Crop</button>
+    </div>
+  </div>
+</div>
+<div id="modal-photo-view" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-card modal-xl">
+    <div class="modal-head">
+      <div><h3 id="pv-title">Foto Form</h3><p class="subtitle" id="pv-meta"></p></div>
+      <button type="button" class="icon-btn" onclick="Modals.close('modal-photo-view')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body pv-stage"><img id="pv-img" alt="Foto Form PR"></div>
+    <div class="modal-foot">
+      <a id="pv-download" href="#" target="_blank" rel="noopener" class="btn btn-secondary">Download Foto</a>
+      <button type="button" class="btn btn-emerald" id="pv-wa-btn">Kirim WA Purchasing</button>
+    </div>
+  </div>
+</div>
 <div id="modal-scan-hub" class="modal-backdrop hidden" role="dialog" aria-modal="true">
   <div class="modal-card">
     <div class="modal-head">
@@ -313,10 +390,10 @@ RAM 16GB
 <div id="modal-print" class="modal-backdrop hidden" role="dialog" aria-modal="true">
   <div class="modal-card modal-xl">
     <div class="modal-head">
-      <div><h3>Pratinjau Dokumen Berita Acara</h3><p class="subtitle">Format siap cetak ukuran kertas A4.</p></div>
+      <div><h3>Pratinjau Dokumen Berita Acara</h3><p class="subtitle">Nama file PDF otomatis sesuai Nomor BA & perangkat.</p></div>
       <div class="print-controls">
         <select id="print-mode-select" class="select-sm hidden" onchange="Printer.refreshMode()"><option value="gabungan">BA Kerusakan & Pengembalian</option><option value="awal">BA Laporan Kerusakan Awal</option></select>
-        <button class="btn btn-primary btn-sm" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Cetak / PDF</span></button>
+        <button class="btn btn-primary btn-sm" onclick="Printer.execPrint()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Cetak / PDF</span></button>
         <button class="icon-btn" onclick="Modals.close('modal-print')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
     </div>
