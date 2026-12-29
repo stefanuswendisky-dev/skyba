@@ -276,7 +276,7 @@ const PR={
   openWA(idPr){
     const r=State.permintaan.find(x=>x.ID_PR===idPr);if(!r)return;
     const waNum=Utils.formatWaNum(State.config.waPurch);
-    const msg=`Halo Purchasing, izin follow up form permintaan barang:\n- Nama Form: ${r.Nama_Form}\n- Nomor: ${r.ID_PR}\n- Tanggal: ${Utils.formatDateID(r.Tanggal)}\n- Foto Form: ${r.File_URL}`;
+    const msg=`Halo Kakk, izin follow up form permintaan barang yaw:\n- Nama Form: ${r.Nama_Form}\n- Nomor: ${r.ID_PR}\n- Tanggal: ${Utils.formatDateID(r.Tanggal)}\n- Foto Form: ${r.File_URL}`;
     if(!waNum)Utils.toast('Nomor WA Purchasing belum diisi di Konfigurasi. Pilih kontak manual di WA.','info');
     window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
   },
